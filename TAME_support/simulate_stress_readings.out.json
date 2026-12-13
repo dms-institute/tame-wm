@@ -1,0 +1,254 @@
+{
+ "animals": 30,
+ "cohorts": 400,
+ "d": 20,
+ "intervals": 6,
+ "results": {
+  "S1 error_gradient (isotropic)": {
+   "0.01": {
+    "A_median": 0.92,
+    "A_p05": 0.904,
+    "A_p95": 0.934,
+    "beta_median": 1.08,
+    "beta_p05": 1.021,
+    "beta_p95": 1.152,
+    "cohorts_usable": 400,
+    "intervals_used": 108,
+    "median_final_error": 0.048
+   },
+   "0.03": {
+    "A_median": 0.838,
+    "A_p05": 0.807,
+    "A_p95": 0.866,
+    "beta_median": 1.392,
+    "beta_p05": 1.165,
+    "beta_p95": 1.67,
+    "cohorts_usable": 400,
+    "intervals_used": 42,
+    "median_final_error": 0.049
+   },
+   "0.06": {
+    "A_median": 0.737,
+    "A_p05": 0.685,
+    "A_p95": 0.782,
+    "beta_median": 1.968,
+    "beta_p05": 1.387,
+    "beta_p95": 3.172,
+    "cohorts_usable": 13,
+    "intervals_used": 10,
+    "median_final_error": 0.048
+   }
+  },
+  "S1 error_gradient (metric spread 4)": {
+   "0.01": {
+    "A_median": 0.836,
+    "A_p05": 0.821,
+    "A_p95": 0.853,
+    "beta_median": 1.231,
+    "beta_p05": 1.159,
+    "beta_p95": 1.306,
+    "cohorts_usable": 400,
+    "intervals_used": 142,
+    "median_final_error": 0.113
+   },
+   "0.03": {
+    "A_median": 0.767,
+    "A_p05": 0.727,
+    "A_p95": 0.807,
+    "beta_median": 1.535,
+    "beta_p05": 1.308,
+    "beta_p95": 1.815,
+    "cohorts_usable": 400,
+    "intervals_used": 52,
+    "median_final_error": 0.112
+   },
+   "0.06": {
+    "A_median": 0.68,
+    "A_p05": 0.626,
+    "A_p95": 0.761,
+    "beta_median": 1.908,
+    "beta_p05": 1.387,
+    "beta_p95": 2.794,
+    "cohorts_usable": 38,
+    "intervals_used": 11,
+    "median_final_error": 0.113
+   }
+  },
+  "S2a temperature": {
+   "0.01": {
+    "A_median": 0.004,
+    "A_p05": -0.023,
+    "A_p95": 0.034,
+    "beta_median": 0.593,
+    "beta_p05": 0.428,
+    "beta_p95": 0.747,
+    "cohorts_usable": 400,
+    "intervals_used": 180,
+    "median_final_error": 1.568
+   },
+   "0.03": {
+    "A_median": 0.006,
+    "A_p05": -0.023,
+    "A_p95": 0.031,
+    "beta_median": 0.583,
+    "beta_p05": 0.426,
+    "beta_p95": 0.743,
+    "cohorts_usable": 400,
+    "intervals_used": 180,
+    "median_final_error": 1.579
+   },
+   "0.06": {
+    "A_median": 0.001,
+    "A_p05": -0.026,
+    "A_p95": 0.024,
+    "beta_median": 0.615,
+    "beta_p05": 0.424,
+    "beta_p95": 0.815,
+    "cohorts_usable": 400,
+    "intervals_used": 165,
+    "median_final_error": 1.579
+   }
+  },
+  "S2a temperature (modular 10x2D)": {
+   "0.01": {
+    "A_median": 0.011,
+    "A_p05": -0.023,
+    "A_p95": 0.047,
+    "beta_median": 0.545,
+    "beta_p05": 0.387,
+    "beta_p95": 0.703,
+    "cohorts_usable": 400,
+    "intervals_used": 180,
+    "median_final_error": 1.455
+   },
+   "0.03": {
+    "A_median": 0.007,
+    "A_p05": -0.024,
+    "A_p95": 0.039,
+    "beta_median": 0.537,
+    "beta_p05": 0.354,
+    "beta_p95": 0.696,
+    "cohorts_usable": 400,
+    "intervals_used": 180,
+    "median_final_error": 1.464
+   },
+   "0.06": {
+    "A_median": 0.003,
+    "A_p05": -0.029,
+    "A_p95": 0.028,
+    "beta_median": 0.568,
+    "beta_p05": 0.359,
+    "beta_p95": 0.807,
+    "cohorts_usable": 400,
+    "intervals_used": 158,
+    "median_final_error": 1.452
+   }
+  },
+  "S2b run_and_tumble": {
+   "0.01": {
+    "A_median": 0.234,
+    "A_p05": 0.217,
+    "A_p95": 0.253,
+    "beta_median": 0.162,
+    "beta_p05": -0.111,
+    "beta_p95": 0.424,
+    "cohorts_usable": 400,
+    "intervals_used": 180,
+    "median_final_error": 0.828
+   },
+   "0.03": {
+    "A_median": 0.168,
+    "A_p05": 0.148,
+    "A_p95": 0.187,
+    "beta_median": 0.166,
+    "beta_p05": -0.153,
+    "beta_p95": 0.489,
+    "cohorts_usable": 400,
+    "intervals_used": 170,
+    "median_final_error": 0.826
+   },
+   "0.06": {
+    "A_median": 0.114,
+    "A_p05": 0.087,
+    "A_p95": 0.14,
+    "beta_median": 0.167,
+    "beta_p05": -0.424,
+    "beta_p95": 0.769,
+    "cohorts_usable": 400,
+    "intervals_used": 86,
+    "median_final_error": 0.827
+   }
+  },
+  "S2b run_and_tumble (modular 10x2D)": {
+   "0.01": {
+    "A_median": 0.559,
+    "A_p05": 0.534,
+    "A_p95": 0.584,
+    "beta_median": 0.222,
+    "beta_p05": 0.066,
+    "beta_p95": 0.367,
+    "cohorts_usable": 400,
+    "intervals_used": 178,
+    "median_final_error": 0.471
+   },
+   "0.03": {
+    "A_median": 0.388,
+    "A_p05": 0.364,
+    "A_p95": 0.415,
+    "beta_median": 0.237,
+    "beta_p05": -0.054,
+    "beta_p95": 0.502,
+    "cohorts_usable": 400,
+    "intervals_used": 147,
+    "median_final_error": 0.481
+   },
+   "0.06": {
+    "A_median": 0.256,
+    "A_p05": 0.214,
+    "A_p95": 0.299,
+    "beta_median": 0.303,
+    "beta_p05": -0.467,
+    "beta_p95": 1.222,
+    "cohorts_usable": 400,
+    "intervals_used": 47,
+    "median_final_error": 0.476
+   }
+  },
+  "S3 gated_directed": {
+   "0.01": {
+    "A_median": 0.952,
+    "A_p05": 0.941,
+    "A_p95": 0.96,
+    "beta_median": 0.14,
+    "beta_p05": -0.021,
+    "beta_p95": 0.291,
+    "cohorts_usable": 400,
+    "intervals_used": 105,
+    "median_final_error": 0.049
+   },
+   "0.03": {
+    "A_median": 0.728,
+    "A_p05": 0.692,
+    "A_p95": 0.765,
+    "beta_median": 0.361,
+    "beta_p05": 0.018,
+    "beta_p95": 0.74,
+    "cohorts_usable": 400,
+    "intervals_used": 68,
+    "median_final_error": 0.049
+   },
+   "0.06": {
+    "A_median": 0.489,
+    "A_p05": 0.42,
+    "A_p95": 0.559,
+    "beta_median": 0.819,
+    "beta_p05": -0.55,
+    "beta_p95": 2.301,
+    "cohorts_usable": 385,
+    "intervals_used": 18,
+    "median_final_error": 0.049
+   }
+  }
+ },
+ "seed": 20261108
+}
