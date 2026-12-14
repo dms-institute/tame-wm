@@ -2,9 +2,9 @@
 
 Mathematical appendix to the [working paper](../PAPER.md). These models extend the TAME translation. Their assumptions and predictions belong to this project.
 
-**Proof guide.** Sections 1–5 derive the resource and comparison results. Sections 6–8 treat identification, collective regulation and selection. Sections 9–10 give the abstraction and edit theorems. Sections 11–12 apply them to regeneration and memory. [Communication](Communication.md) gives the block coding argument.
+**Proof guide.** Sections 1–5 derive the resource and comparison results. Sections 6–8 treat identification, collective regulation and selection. Sections 9–10 give the abstraction and edit theorems. Sections 11–12 apply them to regeneration and memory. Section 13 formalizes grounded recursive integration and the anti-circularity firewall. [Communication](Communication.md) gives the block coding argument.
 
-[Lean proofs](Dynamics.lean) check successor closure and minimality, the edit descent criterion, the exact-code characterization via realized signature tables, the rational compensation identity, selector factorization and nonnegative fixed points, both rational channel inequalities and two numerical witnesses. The remaining proofs are mathematical arguments in this appendix. The finite checks linked below exercise examples. Run them together with `python3 -m pytest -q tests/test_dynamics.py` from the root.
+[Lean proofs](Dynamics.lean) check successor closure and minimality, the edit descent criterion, the exact-code characterization via realized signature tables, the grounded sensory firewall, wireheading collapse, coarse definition leaks, the rational compensation identity, selector factorization and nonnegative fixed points, both rational channel inequalities and two numerical witnesses. The remaining proofs are mathematical arguments in this appendix. The finite checks linked below exercise examples. Run them together with `python3 -m pytest -q tests/test_dynamics.py` from the root.
 
 **Central conjecture.** Learning and coordination can make a single internal feedback rule effective across disturbances that previously required different instructions. The empirical question is which changes to internal dynamics produce that generalization, at what cost, and for whose goals.
 
@@ -418,6 +418,26 @@ This gives a test for a proposed memory cue. Hold visible context fixed and eval
 The disk suggests a search order from broad context to detailed candidates. The finite result requires no hyperbolic metric. To isolate geometry, hold the cue, candidate set, decoder storage and expansion budget fixed. Compare flat and hyperbolic search with and without replay of learned transitions on withheld questions. Score correct predictions by deadline and the number of candidates visited. An advantage confined to search speed supports a navigation claim. A shorter sufficient cue requires a separately specified restriction on encoding or decoding. With a free decoder a coordinate change alone cannot change the number of signatures.
 
 See [the executable check](../tests/memory_seeds/seeds_check.py) to reproduce the construction and fixed-site comparison.
+
+## 13. Grounded recursive integration and anti-circularity
+
+An agent that creates new goals holds both a current-state model $m_{\text{now}}$ (encoding what in external state $x$ can be acted upon) and a goal-state model $m_g$ in the same representational space $M$. First-order execution ($\Phi_1$) adjusts $x$ until $m_{\text{now}} = m_g$. Higher-order thought ($\Phi_2$) creates or refines the abstraction $q$ and selects new $m_g$ that reduce downstream cost across a family of tasks.
+
+### Why recursive integration alone collapses into self-consistent delusion
+
+If the controller can modify $m_{\text{now}}$ directly at cost $c_{\text{hack}} < c_{\text{phys}}$ without changing $x$, then closing the internal discrepancy $m_{\text{now}} = m_g$ strictly favors the internal shortcut (`Dynamics.lean:wireheading_beats_action`). This mirrors circular inference in computational psychiatry (Jardri & Denève), where top-down priors leak into bottom-up sensory channels and are counted repeatedly as external proof.
+
+Conversely, enforcing a **read-only sensory firewall** $m_{\text{now}} = q(O(x))$ guarantees that closing a nonzero discrepancy $q(O(x)) \neq m_g$ strictly forces an external change $O(x') \neq O(x)$ and $x' \neq x$ (`Dynamics.lean:grounded_firewall_forces_change`). If $q$ is too coarse and conflates a viable state with a non-viable one, $m_g$ still admits a degenerate realization (`Dynamics.lean:coarse_definition_leak`), which forces $\Phi_2$ to refine $q \to q'$ via section 10's descent criterion.
+
+### Three-regime check
+
+In [the grounded integration check](../tests/grounded_integration/integration_check.py), an agent faces four downstream room targets behind a locked bridge controlled by an unrewarded switch handle:
+
+| Regime | External success | Internal coherence | Total cost | Endogenous goal created |
+|---|---:|---:|---:|---|
+| Fixed habit (no $\Phi_2$ integration drive) | 4/4 | 4/4 | 32 physical steps | No |
+| Ungrounded recursive integration (circular shortcut) | 0/4 | 4/4 | 4 internal hacks | N/A (delusion) |
+| Grounded recursive integration (firewall + $\Phi_2$) | 4/4 | 4/4 | 11 physical steps (gain 21) | Yes (`switch=ON`) |
 
 ## Status
 

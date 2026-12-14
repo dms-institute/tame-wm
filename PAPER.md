@@ -188,9 +188,13 @@ Both tests below were preregistered in `tests/PREDICTIONS.md` (written 2026-11-2
 
 ---
 
-## 5. Retrospective analysis of regenerative target modification
+## 5. Retrospective Analyses
 
-Durant et al. (2017) distinguished cryptic planaria from established double-headed animals. We ask whether one stochastic rule on the binary outcome of ordinary regeneration can reproduce both edited cohorts. This question was formulated after viewing the main rates and is separate from the four preregistered tests.
+Both analyses below were formulated after inspecting the published summary rates and are explicitly separate from the four preregistered tests in `tests/PREDICTIONS.md`.
+
+### 5.1 Regenerative target modification in planaria (Durant et al., 2017)
+
+Durant et al. (2017) distinguished cryptic planaria from established double-headed animals. We ask whether one stochastic rule on the binary outcome of ordinary regeneration can reproduce both edited cohorts.
 
 Write $p,t$ for the ordinary double-head probabilities and $q,r$ for the edited probabilities in the respective histories. A common binary channel with conditional probabilities $a,b$ implies
 
@@ -199,6 +203,14 @@ $$q=pa+(1-p)b \ge \min(p,1-p)\max(a,b) \ge \min(p,1-p)r.$$
 The conservative main-text reconstruction gives $p=35/155$, $r=67/102$ and $q=1/100$. The shared rule requires at least 14.83% against 1% observed. With 66/102 from the alternative plot reading, the floor is 14.61%. Under binomial sampling, the simultaneous 95% lower bound on the shortfall remains 2.02 percentage points in the latter case. Technical replicate pooling prevents a batch-level check. These estimates assume comparable cohorts and compatible binary scoring of the persistent reset endpoint.
 
 A common nonlinear shift in underlying odds can still fit. Thus the result constrains the description used for the intervention. It cannot establish autonomous goal creation, distinguish two molecular mechanisms, or locate the step at which selection changes. The [full analysis](tests/regenerative_memory/REPORT.md) covers rounding, cohort dependence, a later-round check and an untested transfer prediction.
+
+### 5.2 Paired redundancy-to-synergy conversion in GRNs (Pigozzi et al., 2025)
+
+In [Appendix 13](proofs/GoalDynamics.md), we formalize why recursive integration requires an externally grounded sensory firewall (`Dynamics.lean:grounded_firewall_forces_change`): ungrounded coherence optimization collapses into circular shortcuts (`wireheading_beats_action`), whereas grounded integration converts redundant driving into non-redundant macro-level handles (verified in a three-regime toy check in `tests/grounded_integration/integration_check.py`). As a retrospective empirical check on the 13 BioModels with matched randomized rewirings in Pigozzi et al. (2025), we tested whether evolved biological GRNs convert training-phase redundancy into post-training synergy (`train → test`: $\Delta\text{synergy} > 0$ and $\Delta\text{redundancy} < 0$) and escape a net-redundancy state (`synergy.test > redundancy.test`):
+
+- **Two-phase flip (`train → test`):** Biological GRNs flip in **806/808 circuits (99.8%)** versus **1,281/1,888 (67.8%)** in random GRNs ($\text{Spearman}(\Delta\text{synergy}, \Delta\text{redundancy}) = -0.9704$ across biological circuits). Across all **13 matched BioModel pairs**, biological GRNs beat their own randomized topology **13/13 times** (median paired advantage **+48.7 percentage points**, exact two-sided sign test $p = 0.000244$).
+- **Escaping net redundancy at recall:** **19/19** biological BioModels finish `test` with positive median `(synergy.test - redundancy.test)`, compared to **6/13** randomized models (Fisher exact $p = 0.000510$).
+- **Qualifications:** On raw paired magnitude of `(synergy.test - redundancy.test)`, biological GRNs exceed random in only **8/13** pairs ($p = 0.58$), because two large randomized models (`BM 50`, `BM 69`) maintain large positive raw balances despite losing substantial synergy relative to `relax`. Net synergy retention (`synergy.test - synergy.relax`) favors biological GRNs in **10/13** pairs (median diff `+0.100`, $p = 0.092$). Moreover, `final_random.txt` contains a single rewiring seed (`seed=0`), and the circular-inference parallel in Appendix 13 is a structural analogy rather than a claim about GRN psychology. Reproducible script and summary: `tests/pigozzi_grn/analyze_paired_flip.py` and `tests/pigozzi_grn/results/paired_flip_summary.json`.
 
 ## 6. Limitations and Preregistered Next Steps
 
@@ -220,7 +232,7 @@ All world-model records, preregistration hashes, simulation outputs, and test su
 - Test 1 (sorting geodesics): `python3 tests/sorting_dg/run_sorting.py` + `analyze_sorting.py`
 - Test 2 (GRN static RCD): `python3 tests/grn_rcd/analyze_grn.py --outcome total_memory`
 - Test 3 (chimeric clustering): `python3 tests/chimeric_clustering/run_chimeric.py --n 100 --reps 100`
-- Test 4 (Pigozzi et al. dynamical integration): `python3 tests/pigozzi_grn/analyze_pigozzi.py`
+- Test 4 (Pigozzi et al. dynamical integration): `python3 tests/pigozzi_grn/analyze_pigozzi.py` (retrospective paired flip: `python3 tests/pigozzi_grn/analyze_paired_flip.py`)
 
 ---
 

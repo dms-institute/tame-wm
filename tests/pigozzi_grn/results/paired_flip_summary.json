@@ -1,0 +1,263 @@
+{
+  "analysis_type": "retrospective",
+  "source": "Pigozzi, Goldstein & Levin (2025, Communications Biology)",
+  "caveats": [
+    "Retrospective analysis formulated after Test 4; separate from PREDICTIONS.md.",
+    "final_random.txt contains a single rewiring seed (seed=0) across 13 matched BioModels."
+  ],
+  "biological": {
+    "n_circuits": 808,
+    "n_models": 19,
+    "n_flips": 806,
+    "flip_fraction": 0.9975247524752475,
+    "spearman_dsyn_dred_train_to_test": -0.9704260527682302,
+    "models_positive_balance_test": 19,
+    "models_majority_flip": 19,
+    "per_model": {
+      "3": {
+        "n_circuits": 3,
+        "flip_rate": 1.0,
+        "median_balance_test": 1.7391429690816196e-07,
+        "median_syn_retention": -7.29320234468811e-05
+      },
+      "4": {
+        "n_circuits": 9,
+        "flip_rate": 1.0,
+        "median_balance_test": 3.987997293508627e-09,
+        "median_syn_retention": -8.815145141616298e-11
+      },
+      "10": {
+        "n_circuits": 98,
+        "flip_rate": 1.0,
+        "median_balance_test": 2.1365842682419256e-05,
+        "median_syn_retention": -0.004821001103536449
+      },
+      "16": {
+        "n_circuits": 11,
+        "flip_rate": 1.0,
+        "median_balance_test": 0.004933327551487787,
+        "median_syn_retention": -0.01724681287471838
+      },
+      "21": {
+        "n_circuits": 6,
+        "flip_rate": 1.0,
+        "median_balance_test": 1.2072007391505934e-06,
+        "median_syn_retention": -0.015639631627799633
+      },
+      "22": {
+        "n_circuits": 7,
+        "flip_rate": 1.0,
+        "median_balance_test": 0.015844312716832953,
+        "median_syn_retention": 0.005795542386007491
+      },
+      "23": {
+        "n_circuits": 79,
+        "flip_rate": 1.0,
+        "median_balance_test": 0.10775119964896396,
+        "median_syn_retention": 0.044246406387336
+      },
+      "26": {
+        "n_circuits": 75,
+        "flip_rate": 0.9866666666666667,
+        "median_balance_test": 0.05130223458954264,
+        "median_syn_retention": -0.38834843889586507
+      },
+      "29": {
+        "n_circuits": 6,
+        "flip_rate": 1.0,
+        "median_balance_test": 4.0133474321635276e-10,
+        "median_syn_retention": -1.203864091747775e-08
+      },
+      "31": {
+        "n_circuits": 1,
+        "flip_rate": 1.0,
+        "median_balance_test": 1.1371165977713815e-06,
+        "median_syn_retention": 4.897895543587438e-07
+      },
+      "35": {
+        "n_circuits": 85,
+        "flip_rate": 1.0,
+        "median_balance_test": 1.4867312655403704,
+        "median_syn_retention": 0.7433693021272205
+      },
+      "37": {
+        "n_circuits": 142,
+        "flip_rate": 1.0,
+        "median_balance_test": 0.0618947406038447,
+        "median_syn_retention": 0.03099944363175211
+      },
+      "39": {
+        "n_circuits": 4,
+        "flip_rate": 0.75,
+        "median_balance_test": 0.7947352694087588,
+        "median_syn_retention": 0.9568339970346309
+      },
+      "50": {
+        "n_circuits": 124,
+        "flip_rate": 1.0,
+        "median_balance_test": 0.000758159438413078,
+        "median_syn_retention": -0.03867051421155565
+      },
+      "69": {
+        "n_circuits": 59,
+        "flip_rate": 1.0,
+        "median_balance_test": 0.08808310266664554,
+        "median_syn_retention": -0.23154136406946008
+      },
+      "204": {
+        "n_circuits": 50,
+        "flip_rate": 1.0,
+        "median_balance_test": 0.00034940203320832364,
+        "median_syn_retention": 0.0002611942857977667
+      },
+      "209": {
+        "n_circuits": 2,
+        "flip_rate": 1.0,
+        "median_balance_test": 0.00045705350575325765,
+        "median_syn_retention": 0.0003212458842685312
+      },
+      "210": {
+        "n_circuits": 1,
+        "flip_rate": 1.0,
+        "median_balance_test": 0.0002467567210981958,
+        "median_syn_retention": 0.00018395990871651613
+      },
+      "631": {
+        "n_circuits": 46,
+        "flip_rate": 1.0,
+        "median_balance_test": 0.5940628414743907,
+        "median_syn_retention": -0.5787818683698094
+      }
+    }
+  },
+  "random": {
+    "n_circuits": 1888,
+    "n_models": 13,
+    "n_flips": 1281,
+    "flip_fraction": 0.6784957627118644,
+    "spearman_dsyn_dred_train_to_test": -0.9507042218675205,
+    "models_positive_balance_test": 6,
+    "models_majority_flip": 6,
+    "per_model": {
+      "3": {
+        "n_circuits": 2,
+        "flip_rate": 0.0,
+        "median_balance_test": -0.09999003933898087,
+        "median_syn_retention": -0.22396845180445416
+      },
+      "4": {
+        "n_circuits": 39,
+        "flip_rate": 0.5128205128205128,
+        "median_balance_test": 0.005933636449332286,
+        "median_syn_retention": -0.10604369750754598
+      },
+      "23": {
+        "n_circuits": 344,
+        "flip_rate": 0.6947674418604651,
+        "median_balance_test": 0.029277161848184345,
+        "median_syn_retention": -0.050949507200335205
+      },
+      "26": {
+        "n_circuits": 282,
+        "flip_rate": 0.7375886524822695,
+        "median_balance_test": 0.1462007877563795,
+        "median_syn_retention": -0.15194146485431043
+      },
+      "29": {
+        "n_circuits": 1,
+        "flip_rate": 0.0,
+        "median_balance_test": -0.09999999868278195,
+        "median_syn_retention": -0.10000174439969703
+      },
+      "31": {
+        "n_circuits": 2,
+        "flip_rate": 0.0,
+        "median_balance_test": -0.09982487395566801,
+        "median_syn_retention": -0.09991253130738847
+      },
+      "35": {
+        "n_circuits": 279,
+        "flip_rate": 0.34050179211469533,
+        "median_balance_test": -0.0953612616261618,
+        "median_syn_retention": -0.09957564537182372
+      },
+      "37": {
+        "n_circuits": 83,
+        "flip_rate": 0.9036144578313253,
+        "median_balance_test": 0.29461092795003585,
+        "median_syn_retention": 0.09738299907967865
+      },
+      "39": {
+        "n_circuits": 21,
+        "flip_rate": 0.2857142857142857,
+        "median_balance_test": -0.0944478167570805,
+        "median_syn_retention": -0.289298811730391
+      },
+      "50": {
+        "n_circuits": 293,
+        "flip_rate": 0.8839590443686007,
+        "median_balance_test": 0.7552593701335351,
+        "median_syn_retention": -2.2612256559396986
+      },
+      "69": {
+        "n_circuits": 458,
+        "flip_rate": 0.7685589519650655,
+        "median_balance_test": 0.7261377287598283,
+        "median_syn_retention": -1.1357774765878488
+      },
+      "209": {
+        "n_circuits": 4,
+        "flip_rate": 0.0,
+        "median_balance_test": -0.09574318736197962,
+        "median_syn_retention": -0.09800445353202045
+      },
+      "631": {
+        "n_circuits": 80,
+        "flip_rate": 0.3375,
+        "median_balance_test": -0.056635765295853506,
+        "median_syn_retention": -0.1744561770983487
+      }
+    }
+  },
+  "model_level_fisher_p": {
+    "majority_flip": 0.0005098257322951427,
+    "positive_balance_test": 0.0005098257322951427
+  },
+  "paired_13_models": {
+    "shared_model_ids": [
+      3,
+      4,
+      23,
+      26,
+      29,
+      31,
+      35,
+      37,
+      39,
+      50,
+      69,
+      209,
+      631
+    ],
+    "metrics": {
+      "flip_rate": {
+        "n_pairs": 13,
+        "bio_gt_random": 13,
+        "exact_two_sided_sign_p": 0.000244140625,
+        "median_paired_diff": 0.4871794871794872
+      },
+      "median_balance_test": {
+        "n_pairs": 13,
+        "bio_gt_random": 8,
+        "exact_two_sided_sign_p": 0.5810546875,
+        "median_paired_diff": 0.09620024086773288
+      },
+      "median_syn_retention": {
+        "n_pairs": 13,
+        "bio_gt_random": 10,
+        "exact_two_sided_sign_p": 0.09228515625,
+        "median_paired_diff": 0.10000173236105611
+      }
+    }
+  }
+}

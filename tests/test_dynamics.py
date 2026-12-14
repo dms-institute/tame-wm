@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent
         "iterated_dynamics/motifs_check.py",
         "iterated_dynamics/edits_check.py",
         "memory_seeds/seeds_check.py",
+        "grounded_integration/integration_check.py",
         "regenerative_memory/analyze.py",
         "regenerative_memory/audit.py",
     ],

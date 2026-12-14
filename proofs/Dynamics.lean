@@ -135,4 +135,37 @@ theorem exact_code (ctx : X → Y) (sig : X → A) (C : Type) :
       exact aux i a b sameCode
     exact transport _ _ e (entry x) (entry y) codes
 
+-- Grounded sensory firewall: if m_now is strictly a function of external
+-- observation O(x) through abstraction q, then closing a nonzero discrepancy
+-- against goal model g forces an actual change in both O(x) and x.
+theorem grounded_firewall_forces_change {M : Type}
+    (O : X → Y) (q : Y → M) (g : M) (x x' : X)
+    (open_gap : q (O x) ≠ g) (closed : q (O x') = g) :
+    O x' ≠ O x ∧ x' ≠ x := by
+  constructor
+  · intro ho
+    apply open_gap
+    rw [← ho]
+    exact closed
+  · intro hx
+    apply open_gap
+    rw [← hx]
+    exact closed
+
+-- Wireheading / circular-inference collapse: when an internal shortcut closes
+-- the discrepancy at strictly lower cost than any physical action, the minimum
+-- cost to close the gap is strictly below every physical route.
+theorem wireheading_beats_action (c_hack c_phys : Rat)
+    (h : c_hack < c_phys) :
+    min c_hack c_phys = c_hack ∧ min c_hack c_phys < c_phys := by
+  grind
+
+-- Coarse definition leak: if abstraction q conflates a viable and non-viable
+-- state, targeting q(x_good) admits a non-viable realization.
+theorem coarse_definition_leak {M : Type}
+    (q : X → M) (V : X → Prop) (x_good x_bad : X)
+    (same_def : q x_good = q x_bad) (hbad : ¬ V x_bad) :
+    ∃ x, q x = q x_good ∧ ¬ V x :=
+  ⟨x_bad, same_def.symm, hbad⟩
+
 end Dynamics

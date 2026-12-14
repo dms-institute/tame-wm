@@ -11,6 +11,7 @@ From the root, run `python3 -m pytest -q tests/test_dynamics.py`. Individual scr
 | goal_identification | Reference, sensor and actuator interventions |
 | iterated_dynamics | Policy covers, block coding, predictive quotients and rule edits |
 | memory_seeds | Trace reconstruction versus fixed-site recall |
+| grounded_integration | Fixed habit, circular-inference delusion and grounded goal creation |
 | regenerative_memory | Published aggregate rates, sensitivity and independent calculation |
 
 The [analysis report](regenerative_memory/REPORT.md) documents retrospective choices. Python reproduces the example outputs, while [the Lean file](../proofs/Dynamics.lean) verifies a subset of the general statements.
