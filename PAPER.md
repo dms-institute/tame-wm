@@ -1,8 +1,8 @@
 # A Differential-Geometric Formalization of TAME: Intrinsic Problem-Space Metrics, Higher-Order Flows, and Four Preregistered Tests on Levin-Lab Benchmarks
 
 **Author:** David Soussana — Dynamical Motif Systems Institute ([dmsinstitute.org](https://dmsinstitute.org))  
-**Status:** Working Preprint Draft (2026-12-09) · Repository: `dmsinstitute/tame-wm`  
-**Formal World Model:** `TAME_WM/` (machine-checked under WMFS; `ACCEPTED`, 36 definitions, 70 hypotheses, 63 observations)
+**Status:** Working Preprint Draft (2026-12-14) · Repository: `dmsinstitute/tame-wm`<br>
+**Formal World Model:** `TAME_WM/` (machine-checked under WMFS; `ACCEPTED`, 42 definitions, 79 hypotheses, 65 observations)
 
 ---
 
@@ -10,7 +10,7 @@
 
 Michael Levin's *Technological Approach to Mind Everywhere* (TAME; Levin, 2022) proposes that biological and synthetic systems across scales can be understood as goal-directed agents navigating non-spatial problem spaces (morphospace, physiological, transcriptional, and semantic spaces) via stress-driven competence and multiscale cognitive light cones. While TAME has generated productive experimental heuristics, critics note that its central constructs—problem spaces, stress, cognitive light cones, and multiscale integration—remain largely verbal rather than formal.
 
-We present a machine-checked differential-geometric formalization of TAME (`TAME_WM`) grounded in dynamical flows on metric spaces and weighted graphs $(M, g)$, together with **four preregistered tests** run directly on published Levin-lab code and data:
+We present a WMFS-validated differential-geometric formalization of TAME (`TAME_WM`) grounded in dynamical flows on metric spaces and weighted graphs $(M, g)$, together with **four preregistered tests** run directly on published Levin-lab code and data:
 1. **First- and second-order cognitive flows ($\Phi_1, \Phi_2$) & stress identifiability:** Reasoning and creativity are unified as a first-order stochastic flow $\Phi_1$ on $(M, g)$ combining local goal-directed drift with non-local integration-weighted exploration $P(c) \propto \exp(\beta \cdot I(c))$, while metacognition is formalized as a higher-order controller flow $\Phi_2$. Decomposing TAME "stress" into four competing geometric operators (S1 error gradient, S2a temperature, S2b run-and-tumble, S3 gated directed flow) separates all four cleanly in $(A, \beta)$ trajectory observables across 400 simulated cohorts ($d=20$).
 2. **Test 1 — Intrinsic geodesics & delayed gratification (Zhang, Goldstein & Levin, 2023):** On the authors' published sorting cell classes ($n=100$, 100 reps), per-episode delayed gratification (DG) under `descents` (`0.37–0.57` bubble, `0.50–1.16` insertion) collapses to **identically `0`** under each cell type's **intrinsic Kendall geodesic**. Under selection sort's Cayley geodesic, ~45% of moves go backward regardless of frozen cells (`45.2%` vs. `45.0%`), indicating route inefficiency rather than obstacle-driven patience.
 3. **Test 2 — Static structural RCD on GRNs (Biswas, Clawson & Levin, 2022; honest negative):** Across 35 BioModels gene regulatory networks (35/35 degrees reproduced), static structural RCD correlates with total memory ($\rho = 0.742$) but loses significance controlling for network size ($\rho_{|n} = 0.226, p \approx 0.20$; controlling for nodes and edges $\rho_{|n,e} = -0.001$; size alone $\rho = 0.918$).
@@ -18,6 +18,8 @@ We present a machine-checked differential-geometric formalization of TAME (`TAME
 5. **Test 4 — Model-clustered dynamical integration in associative GRNs (Pigozzi, Goldstein & Levin, 2025):** Re-analyzing all 808 biological circuits across 19 BioModels (`final.txt`) vs. 1,888 random circuits (`final_random.txt`) with strict **model-level clustering** (19 independent BioModels) confirms that post-training recall (`test - relax`) robustly raises dynamical **`causation` in 19/19 BioModels** (`100%`, $p = 3.8\times 10^{-6}$) and **`emergence = synergy + causation` in 18/19 BioModels** (`94.7%`, $p = 7.6\times 10^{-5}$)—while exposing a striking **two-phase learning signature** (during `train`, `synergy` drops in 19/19 BioModels and `redundancy` surges in 19/19 BioModels before emergence rebounds at recall) and showing that biological GRNs beat random GRNs on synergy recovery (`rank-biserial +0.291`) and positive-emergence consistency (`87.7%` vs. `52.9%`) rather than raw circuit-median magnitude.
 
 Together, these four preregistered tests establish three concrete mathematical constraints for TAME: **(a)** detour competence and chimeric clustering must be evaluated against intrinsic move-graph geodesics and identical-algotype trajectory-max controls; **(b)** chimeric clustering splits cleanly into kinematic spatial segregation vs. local swap dynamics; and **(c)** biological integration is **dynamical, state-dependent, and two-phase**, not static wiring density.
+
+We also derive a threshold for collective reference selection and a criterion for retaining predictive information across edits. A separate retrospective comparison of planarian cohorts challenges a shared binary response rule. The comparison does not establish how the organism encodes a target.
 
 ---
 
@@ -71,6 +73,28 @@ To prevent degenerate "novelty without utility" bridges (linking unrelated conce
    $$I_{\text{pred}}(c) = \sum_{k \in \text{domains}} \Delta \text{bits}_{\text{held-out}}(k \mid c) - L(c)$$
 
 ---
+
+### 2.3 Emergence and endogenous modification of goals
+
+Consider two units whose local references are $3+z_1$ and $7+z_2$. Each corrects its output by half the summed error. Their next total is $10+2m$, where $m=(z_1+z_2)/2$. This permits compensation for a clamped output if its sensor still reports. To separate selection from execution, let each memory update by
+
+$$z_i' = z_i/2 + g m/(1+|m|), \qquad 0\le g\le1.$$
+
+The memory difference halves. Writing $u=|m|$ gives
+
+$$u'-u = \frac{u(2g-1-u)}{2(1+u)}.$$
+
+The update is increasing and preserves sign. Thus for $g\le1/2$ all trajectories return to the original total. Above threshold a nonzero initial imbalance selects one of two defended totals $10\pm2(2g-1)$. Exact symmetry persists. Replacing each neighbor signal with zero while retaining the original weights makes both memories decay. The coupled system can maintain a preference unavailable to the isolated units. The model supplies the possible branches and says nothing about their fitness. See [the proof and intervention tests](proofs/GoalDynamics.md#8-a-collective-that-selects-and-defends-a-new-reference).
+
+### 2.4 Predictive abstraction across iterated dynamics spaces
+
+A description $q$ permits an exact deterministic update under edit $U$ precisely when
+
+$$q(x)=q(y)\implies q(Ux)=q(Uy).$$
+
+Necessity follows by applying the same abstract update. For sufficiency assign each abstract state the image of any representative after the edit. The implication makes this choice immaterial. Iteration preserves every finite edit sequence.
+
+If the condition fails, separate states according to their complete future response signatures. Within a present description $y$, let $d(y)$ count those signatures. An encoder that sees the underlying state before any edits must convey $\lceil\log_2\max_y d(y)\rceil$ bits in the worst case with fixed-length messages and a free shared decoder. Distinct signatures require distinct messages within each description, and indexing them suffices. This applies both to configurations under rewrites and to rules under modifications. A system can be predictable in ordinary operation yet require extra distinctions after damage. [Appendix 9–12](proofs/GoalDynamics.md) gives the proofs, counterexamples and a memory reconstruction task.
 
 ## 3. Simulation Identifiability of Four Geometric Stress Readings
 
@@ -164,7 +188,19 @@ Both tests below were preregistered in `tests/PREDICTIONS.md` (written 2026-11-2
 
 ---
 
-## 5. Limitations and Preregistered Next Steps
+## 5. Retrospective analysis of regenerative target modification
+
+Durant et al. (2017) distinguished cryptic planaria from established double-headed animals. We ask whether one stochastic rule on the binary outcome of ordinary regeneration can reproduce both edited cohorts. This question was formulated after viewing the main rates and is separate from the four preregistered tests.
+
+Write $p,t$ for the ordinary double-head probabilities and $q,r$ for the edited probabilities in the respective histories. A common binary channel with conditional probabilities $a,b$ implies
+
+$$q=pa+(1-p)b \ge \min(p,1-p)\max(a,b) \ge \min(p,1-p)r.$$
+
+The conservative main-text reconstruction gives $p=35/155$, $r=67/102$ and $q=1/100$. The shared rule requires at least 14.83% against 1% observed. With 66/102 from the alternative plot reading, the floor is 14.61%. Under binomial sampling, the simultaneous 95% lower bound on the shortfall remains 2.02 percentage points in the latter case. Technical replicate pooling prevents a batch-level check. These estimates assume comparable cohorts and compatible binary scoring of the persistent reset endpoint.
+
+A common nonlinear shift in underlying odds can still fit. Thus the result constrains the description used for the intervention. It cannot establish autonomous goal creation, distinguish two molecular mechanisms, or locate the step at which selection changes. The [full analysis](tests/regenerative_memory/REPORT.md) covers rounding, cohort dependence, a later-round check and an untested transfer prediction.
+
+## 6. Limitations and Preregistered Next Steps
 
 1. **Sorting traces:** Our Test 1 & Test 3 drivers execute upstream cell classes atomically in random order (matching single-lock compare-and-swap interleaving) rather than OS thread scheduling, as raw `.npy` traces were not published.
 2. **GRN ODE kinetic simulation:** Test 2 lacked kinetic parameters in `GRN_ODE`, and Test 4 analyzed Pigozzi et al.'s published summary tables (`final.txt` / `final_random.txt`, where `final_random.txt` comes from 1 random seed and `integrated.train/test` are `NaN`). Re-simulating BioModels SBML trajectories directly to compare state-dependent Jacobian RCD and $\Delta R_{\text{eff}}$ against $\Phi_{\text{ID}}$ is the next simulation step.
@@ -173,7 +209,10 @@ Both tests below were preregistered in `tests/PREDICTIONS.md` (written 2026-11-2
 
 ---
 
-## 6. Reproducibility
+## 7. Reproducibility
+
+Run `lean proofs/Dynamics.lean` and `python3 -m pytest -q tests/test_dynamics.py`. WMFS checks record integrity. The [proof guide](proofs/GoalDynamics.md) identifies the claims separately verified in Lean. The historical prediction file and its hashes are unchanged.
+
 
 All world-model records, preregistration hashes, simulation outputs, and test suites are open-source in `dmsinstitute/tame-wm` (code: Apache-2.0; world-model records and writing: CC-BY-4.0):
 - World model verification: `python3 /path/to/world-model/tools/wmfs.py check TAME_WM` → `ACCEPTED`
@@ -186,6 +225,8 @@ All world-model records, preregistration hashes, simulation outputs, and test su
 ---
 
 ## References
+
+- Durant, F., Morokuma, J., Fields, C., Williams, K., Adams, D. S., & Levin, M. (2017). [Long-Term, Stochastic Editing of Regenerative Anatomy via Targeting Endogenous Bioelectric Gradients](https://doi.org/10.1016/j.bpj.2017.04.011). *Biophysical Journal*, 112, 2231–2243.
 
 - Biswas, S., Clawson, W., & Levin, M. (2022). Learning in transcriptional network models: Computational discovery of pathway-level memory and effective interventions. *International Journal of Molecular Sciences*, 24(1), 285.
 - Levin, M. (2022). Technological approach to mind everywhere: An experimentally-grounded framework for understanding diverse bodies and minds. *Frontiers in Systems Neuroscience*, 16:768201.

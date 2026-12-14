@@ -1,6 +1,23 @@
 # TAME tests
 
-Two tests, run on Levin-lab code and data. Both were preregistered in `PREDICTIONS.md`
+## Goal dynamics revision
+
+From the root, run `python3 -m pytest -q tests/test_dynamics.py`. Individual scripts run directly with Python 3.10+ and assertions enabled. These checks are separate from the four historical tests in [PREDICTIONS.md](PREDICTIONS.md).
+
+| Directory | Check |
+|---|---|
+| collective_regulation | Compensation under actuator clamps |
+| goal_selection | Symmetry breaking, cancellation and isolated memories |
+| goal_identification | Reference, sensor and actuator interventions |
+| iterated_dynamics | Policy covers, block coding, predictive quotients and rule edits |
+| memory_seeds | Trace reconstruction versus fixed-site recall |
+| regenerative_memory | Published aggregate rates, sensitivity and independent calculation |
+
+The [analysis report](regenerative_memory/REPORT.md) documents retrospective choices. Python reproduces the example outputs, while [the Lean file](../proofs/Dynamics.lean) verifies a subset of the general statements.
+
+## Historical experiments
+
+The first two tests were preregistered in `PREDICTIONS.md`
 (2026-11-25) and run. Results are recorded in the world models (2026-11-26):
 
 - Test 1 (sorting): supported. Under the cells' own geodesic, delayed gratification is exactly 0
@@ -13,11 +30,11 @@ Two tests, run on Levin-lab code and data. Both were preregistered in `PREDICTIO
 ## Setup
 
 ```bash
-cd ~/Projects/TAME_WM/tests
+cd tests
 .venv/bin/python -m pytest -q -p no:warnings sorting_dg grn_rcd   # 25 setup checks
 ```
 
-The virtualenv is already built (`requirements.txt` lists the packages if you need to rebuild it).
+Install the packages in `requirements.txt` and provide the two upstream checkouts listed below for the historical setup checks.
 
 ## Test 1: Delayed gratification in self-sorting arrays (`sorting_dg/`)
 

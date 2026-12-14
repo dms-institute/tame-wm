@@ -1,0 +1,26 @@
+Compatible DH counts {'C': [35, 36], 'D': [100], 'Q': [1], 'R': [67], 'S': [8]}
+35/155: floor 0.148324, gap 0.138324, minimum channel difference 0.612577
+alpha 0.05 w_low d_low q_high gap_low diff_low 0.154747 0.542322 0.062119 0.021804 0.140898
+alpha 0.01 w_low d_low q_high gap_low diff_low 0.139629 0.514158 0.079222 -0.007431 -0.053218
+36/155: floor 0.152562, gap 0.142562, minimum channel difference 0.613807
+alpha 0.05 w_low d_low q_high gap_low diff_low 0.160303 0.542322 0.062119 0.024816 0.15481
+alpha 0.01 w_low d_low q_high gap_low diff_low 0.144929 0.514158 0.079222 -0.004706 -0.032469
+8/30: floor 0.175163, gap 0.165163, minimum channel difference 0.619363
+alpha 0.05 w_low d_low q_high gap_low diff_low 0.10846 0.542322 0.062119 -0.003299 -0.030414
+alpha 0.01 w_low d_low q_high gap_low diff_low 0.083047 0.514158 0.079222 -0.036523 -0.439783
+7/30: floor 0.153268, gap 0.143268, minimum channel difference 0.614006
+alpha 0.05 w_low d_low q_high gap_low diff_low 0.08659 0.542322 0.062119 -0.01516 -0.175075
+alpha 0.01 w_low d_low q_high gap_low diff_low 0.064391 0.514158 0.079222 -0.046115 -0.716161
+critical baseline and critical D rate 0.015223880597014926 0.04428571428571429
+uniform point-estimate tolerance 0.07658782594532965
+common odds multiplier, fitted baseline D, probability 100/100 0.034632035 0.98223012 0.166465699
+35 155 66 gap and difference limits (0.020239667, 0.130791833)
+35 155 67 gap and difference limits (0.021803585, 0.140898111)
+36 155 66 gap and difference limits (0.023196418, 0.144703827)
+36 155 67 gap and difference limits (0.024816482, 0.154810105)
+7 30 66 gap and difference limits (-0.016034826, -0.18518171)
+7 30 67 gap and difference limits (-0.015159726, -0.175075432)
+8 30 66 gap and difference limits (-0.004394867, -0.040520465)
+8 30 67 gap and difference limits (-0.003298736, -0.030414187)
+S3 fixed-threshold tail 7 2.8364961018343826e-07
+S3 fixed-threshold tail 8 1.2520974222594587e-08
