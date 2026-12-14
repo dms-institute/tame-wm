@@ -1,7 +1,7 @@
 # A Differential-Geometric Formalization of TAME: Intrinsic Problem-Space Metrics, Higher-Order Flows, and Four Preregistered Tests on Levin-Lab Benchmarks
 
 **Author:** David Soussana — Dynamical Motif Systems Institute ([dmsinstitute.org](https://dmsinstitute.org))  
-**Status:** Working Preprint Draft (2026-12-14) · Repository: `dmsinstitute/tame-wm`<br>
+**Status:** Working Preprint Draft (2026-12-14) · Repository: [`DMSI/tame-wm`](https://git.dmsinstitute.org/DMSI/tame-wm) (GitHub mirror: [`dms-institute/tame-wm`](https://github.com/dms-institute/tame-wm))<br>
 **Formal World Model:** `TAME_WM/` (machine-checked under WMFS; `ACCEPTED`, 42 definitions, 79 hypotheses, 65 observations)
 
 ---
@@ -214,7 +214,7 @@ A common nonlinear shift in underlying odds can still fit. Thus the result const
 Run `lean proofs/Dynamics.lean` and `python3 -m pytest -q tests/test_dynamics.py`. WMFS checks record integrity. The [proof guide](proofs/GoalDynamics.md) identifies the claims separately verified in Lean. The historical prediction file and its hashes are unchanged.
 
 
-All world-model records, preregistration hashes, simulation outputs, and test suites are open-source in `dmsinstitute/tame-wm` (code: Apache-2.0; world-model records and writing: CC-BY-4.0):
+All world-model records, preregistration hashes, simulation outputs, and test suites are open-source in [`DMSI/tame-wm`](https://git.dmsinstitute.org/DMSI/tame-wm) (GitHub mirror: [`dms-institute/tame-wm`](https://github.com/dms-institute/tame-wm); code: Apache-2.0; world-model records and writing: CC-BY-4.0):
 - World model verification: `python3 /path/to/world-model/tools/wmfs.py check TAME_WM` → `ACCEPTED`
 - Stress simulation: `python3 TAME_support/simulate_stress_readings.py`
 - Test 1 (sorting geodesics): `python3 tests/sorting_dg/run_sorting.py` + `analyze_sorting.py`
