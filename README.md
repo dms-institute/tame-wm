@@ -2,6 +2,8 @@
 
 A formalization of Michael Levin's **Technological Approach to Mind Everywhere (TAME)** framework in WMFS (World Model Format Specification), with four preregistered tests, mathematical models of goal selection, and a separate retrospective analysis. Part of the [Dynamical Motif Systems Institute](https://dmsinstitute.org).
 
+New contributors: see [START_HERE.md](START_HERE.md).
+
 ## Attribution & Citation
 
 This repository formalizes concepts, definitions, and empirical predictions from Michael Levin's TAME framework. All TAME claims are attributed directly to their published sources in `TAME_WM/observations.jsonl` and `TAME_WM/definitions/levin_tame.jsonl`, with separate translation records where mathematical formalizations differ or introduce rival hypotheses.
