@@ -21,9 +21,7 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_DATA_DIR = Path(
-    "/home/david/Projects/TAME_WM/tests/third_party/IntegratedInformationGeneRegulation"
-)
+DEFAULT_DATA_DIR = HERE.parent / "third_party" / "IntegratedInformationGeneRegulation"
 
 
 def to_float(val: str | None) -> float:
