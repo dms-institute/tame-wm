@@ -1,8 +1,8 @@
 # A Differential-Geometric Formalization of TAME: Intrinsic Problem-Space Metrics, Higher-Order Flows, and Four Preregistered Tests on Levin-Lab Benchmarks
 
 **Author:** David Soussana — Dynamical Motif Systems Institute ([dmsinstitute.org](https://dmsinstitute.org))  
-**Status:** Working Preprint Draft (2026-12-14) · Repository: [`DMSI/tame-wm`](https://git.dmsinstitute.org/DMSI/tame-wm) (GitHub mirror: [`dms-institute/tame-wm`](https://github.com/dms-institute/tame-wm))<br>
-**Formal World Model:** `TAME_WM/` (machine-checked under WMFS; `ACCEPTED`, 42 definitions, 79 hypotheses, 65 observations)
+**Status:** Working Preprint Draft (2027-01-02) · Repository: [`DMSI/tame-wm`](https://git.dmsinstitute.org/DMSI/tame-wm) (GitHub mirror: [`dms-institute/tame-wm`](https://github.com/dms-institute/tame-wm))<br>
+**Formal World Model:** `TAME_WM/` (machine-checked under WMFS; `ACCEPTED`, 45 definitions, 83 hypotheses, 65 observations)
 
 ---
 
@@ -95,6 +95,16 @@ $$q(x)=q(y)\implies q(Ux)=q(Uy).$$
 Necessity follows by applying the same abstract update. For sufficiency assign each abstract state the image of any representative after the edit. The implication makes this choice immaterial. Iteration preserves every finite edit sequence.
 
 If the condition fails, separate states according to their complete future response signatures. Within a present description $y$, let $d(y)$ count those signatures. An encoder that sees the underlying state before any edits must convey $\lceil\log_2\max_y d(y)\rceil$ bits in the worst case with fixed-length messages and a free shared decoder. Distinct signatures require distinct messages within each description, and indexing them suffices. This applies both to configurations under rewrites and to rules under modifications. A system can be predictable in ordinary operation yet require extra distinctions after damage. [Appendix 9–12](proofs/GoalDynamics.md) gives the proofs, counterexamples and a memory reconstruction task.
+
+### 2.5 Coupled-observable reconstruction (Takens) and the control dual
+
+Living tissues and brains are **coupled analog substrates** (`coupled_analog_substrate` in `TAME_WM/definitions/observable_control.jsonl`): while DNA specifies the molecular parts list and bioelectric patterns act as a macroscopic state layer, there is no clean hardware/software boundary because electrical states and physical structure continuously co-modify one another.
+
+This dissolves vague appeals to "emergence" into two concrete dynamical-systems properties:
+1. **Observability via Takens' embedding theorem (`delay_embedding_observable`):** In a dissipative coupled dynamical system whose trajectories collapse onto a low-dimensional attractor, a single generic system-level observable $h$ coupled to the rest of the degrees of freedom reconstructs the full attractor manifold diffeomorphically from its time-delay coordinates $(h(x_t), h(x_{t-\tau}), \dots, h(x_{t-(m-1)\tau}))$. Macro-level predictiveness is therefore geometric reconstruction rather than an unanalyzed emergent property.
+2. **The control dual (`observable_control_dual`):** When that same observable is *bidirectionally* coupled to the underlying microstate—as resting membrane potential patterns $V_{\text{mem}}(x, t)$ are in somatic tissues—perturbing it injects a control vector directly onto the reconstructed attractor manifold. Transient bioelectric forcing can therefore steer a tissue across basin boundaries (e.g., rewriting target morphology or normalizing tumor behavior without altering DNA) without micromanaging individual molecular variables. Conversely, damage or aging modes that are decoupled or irreversible relative to $h$ lie outside its controllable subspace (`cone_reach`) and still require direct molecular or structural repair.
+
+**Cross-domain prediction (brain and neural electricity):** The same observable–control dual is recorded in `TAME_WM/hypotheses.jsonl` (`sha256:38d1b5d6…`) as an explicit prediction for neural systems: macroscopic electrical activity across neural populations both embeds the coupled cellular/synaptic attractor over time (Takens reconstruction) and serves as a bidirectional control handle capable of steering brain-state trajectories across basins via targeted spatiotemporal electrical forcing, subject to the same reachability limits for decoupled or irreversible structural states.
 
 ## 3. Simulation Identifiability of Four Geometric Stress Readings
 
